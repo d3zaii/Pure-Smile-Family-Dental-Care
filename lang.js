@@ -207,3 +207,37 @@ document.querySelectorAll(".lg").forEach(b=>b.addEventListener("click",()=>setTi
 let current="en";try{current=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch(e){}
 runExtra(current);
 })();
+
+
+/* Doctor profiles and infant/toddler page translations. */
+(()=>{
+const X={
+"Meet your two Dr. Bhatts.":["મળો ડૉ. ભટ્ટ બહેનોને.","मिलिए डॉ. भट्ट से।"],
+"One focuses on little smiles and prevention, the other on surgery, root canals and implants.":["એક નાનાં બાળકોના સ્મિત અને બચાવ પર ધ્યાન આપે છે, જ્યારે બીજા સર્જરી, રૂટ કેનાલ અને ઇમ્પ્લાન્ટમાં નિષ્ણાત છે.","एक छोटे बच्चों की मुस्कान और रोकथाम पर ध्यान देती हैं, दूसरी सर्जरी, रूट कैनाल और इम्प्लांट में विशेषज्ञ हैं।"],
+"Dr. Roshni Bhatt":["ડૉ. રોશની ભટ્ટ","डॉ. रोशनी भट्ट"],
+"Chief paediatric and preventive dentist, 8+ years.":["મુખ્ય બાળ અને નિવારક ડેન્ટિસ્ટ, 8+ વર્ષનો અનુભવ.","मुख्य बाल एवं निवारक डेंटिस्ट, 8+ वर्षों का अनुभव।"],
+"BDS, Manubhai Patel Dental College, Vadodara. MDS with Distinction in Paediatric and Preventive Dentistry, Karnavati School of Dentistry, Ahmedabad.":["BDS, મનુભાઈ પટેલ ડેન્ટલ કોલેજ, વડોદરા. કર્ણાવતી સ્કૂલ ઑફ ડેન્ટિસ્ટ્રી, અમદાવાદમાંથી પેડિયાટ્રિક અને પ્રિવેન્ટિવ ડેન્ટિસ્ટ્રીમાં ડિસ્ટિંકશન સાથે MDS.","BDS, मनुभाई पटेल डेंटल कॉलेज, वडोदरा। कर्णावती स्कूल ऑफ़ डेंटिस्ट्री, अहमदाबाद से पीडियाट्रिक और प्रिवेंटिव डेंटिस्ट्री में डिस्टिंक्शन के साथ MDS।"],
+"Newborns to 15 years, anxious adults, special-needs dentistry and dental trauma.":["નવજાત શિશુથી 15 વર્ષ સુધીના બાળકો, ચિંતિત વયસ્કો, વિશેષ જરૂરિયાતવાળી ડેન્ટિસ્ટ્રી અને દાંતની ઇજાઓ.","नवजात से 15 वर्ष तक के बच्चे, चिंतित वयस्क, विशेष ज़रूरतों वाली डेंटिस्ट्री और दाँतों की चोट।"],
+"Dr. Dharti Bhatt":["ડૉ. ધરતી ભટ્ટ","डॉ. धरती भट्ट"],
+"Dental surgeon, implantologist and root canal specialist, 10+ years.":["ડેન્ટલ સર્જન, ઇમ્પ્લાન્ટોલોજિસ્ટ અને રૂટ કેનાલ નિષ્ણાત, 10+ વર્ષનો અનુભવ.","डेंटल सर्जन, इम्प्लांटोलॉजिस्ट और रूट कैनाल विशेषज्ञ, 10+ वर्षों का अनुभव।"],
+"First class graduate of Manubhai Patel Dental College (2014) and former lecturer in Oral and Maxillofacial Surgery there.":["મનુભાઈ પટેલ ડેન્ટલ કોલેજની 2014ની ફર્સ્ટ ક્લાસ સ્નાતક અને ત્યાં ઓરલ અને મેક્સિલોફેશિયલ સર્જરીની ભૂતપૂર્વ લેક્ચરર.","मनुभाई पटेल डेंटल कॉलेज की 2014 की प्रथम श्रेणी स्नातक और वहीं ओरल एवं मैक्सिलोफेशियल सर्जरी की पूर्व लेक्चरर।"],
+"Wisdom teeth, minor oral surgery, implants, oral cancer screening and biopsies.":["ડહાપણની દાઢ, નાની મોઢાની સર્જરી, ઇમ્પ્લાન્ટ, મોઢાના કેન્સરની તપાસ અને બાયોપ્સી.","अक्ल दाढ़, छोटी ओरल सर्जरी, इम्प्लांट, मुँह के कैंसर की जाँच और बायोप्सी।"],
+"Questions before you visit?":["આવતાં પહેલાં કોઈ પ્રશ્ન છે?","आने से पहले कोई सवाल?"],
+"Infant and toddler check-ups":["શિશુ અને નાનાં બાળકોની તપાસ","शिशुओं और छोटे बच्चों की जाँच"],
+"Early checks, cavity prevention and tongue-tie release.":["વહેલી તપાસ, કેવિટીથી બચાવ અને ટંગ-ટાઇ રિલીઝ.","शुरुआती जाँच, कैविटी से बचाव और टंग-टाई रिलीज़।"],
+"A first-years dental visit that looks at gums, erupting teeth, feeding habits and early signs of decay. A tongue tie is a tight band under the tongue that can limit movement.":["બાળકના શરૂઆતના વર્ષોમાં થતી દાંતની મુલાકાત, જેમાં પેઢાં, ઊગતા દાંત, ખોરાક લેવાની ટેવો અને સડાના પ્રારંભિક સંકેતો જોવામાં આવે છે. ટંગ-ટાઇ જીભની નીચેનો કસાયેલો પટ્ટો છે, જે હલનચલન મર્યાદિત કરી શકે છે.","बच्चे के शुरुआती वर्षों की डेंटल मुलाक़ात, जिसमें मसूड़ों, निकलते दाँतों, खाने की आदतों और सड़न के शुरुआती संकेतों की जाँच होती है। टंग-टाई जीभ के नीचे एक कसा हुआ बंधन है, जो उसकी गति सीमित कर सकता है।"],
+"By the first birthday or first tooth":["पहેલા જન્મદિવસે અથવા પહેલો દાંત આવે ત્યારે","पहले जन्मदिन तक या पहला दाँत आने पर"],
+"White or brown spots on teeth":["દાંત પર સફેદ અથવા ભૂરા ડાઘ","दाँतों पर सफेद या भूरे धब्बे"],
+"Difficulty feeding or speaking that may relate to a tongue tie":["ખાવા અથવા બોલવામાં તકલીફ, જે ટંગ-ટાઇ સાથે સંબંધિત હોઈ શકે","खाने या बोलने में कठिनाई, जो टंग-टाई से जुड़ी हो सकती है"],
+"A gentle look, often with the child on a parent’s lap":["સૌમ્ય તપાસ, ઘણીવાર બાળક માતા-પિતાના ખોળામાં હોય ત્યારે","हल्की जाँच, अक्सर बच्चे को माता-पिता की गोद में बिठाकर"],
+"Advice on brushing, diet and fluoride":["બ્રશિંગ, આહાર અને ફ્લોરાઇડ અંગે સલાહ","ब्रश करने, आहार और फ़्लोराइड पर सलाह"],
+"Tongue-tie release only if assessment shows it is needed":["તપાસમાં જરૂરી જણાય ત્યારે જ ટંગ-ટાઇ રિલીઝ","जाँच में ज़रूरी पाए जाने पर ही टंग-टाई रिलीज़"],
+"Clean gums and teeth daily":["દરરોજ પેઢાં અને દાંત સાફ કરો","रोज़ मसूड़े और दाँत साफ़ करें"],
+"Avoid sleeping with a bottle of milk or juice":["દૂધ અથવા જ્યુસની બોટલ સાથે બાળકને ઊંઘવા ન દો","दूध या जूस की बोतल के साथ बच्चे को सोने न दें"],
+"Return as advised, usually every six months":["સલાહ મુજબ ફરી આવો, સામાન્ય રીતે દર છ મહિને","सलाह के अनुसार वापस आएँ, आमतौर पर हर छह महीने में"]
+};
+const rev={};for(const [en,v] of Object.entries(X)){rev[v[0]]=en;rev[v[1]]=en;}
+function apply(l){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,r=n.nodeValue,k=r.trim(),en=rev[k]||k;if(X[en])n.nodeValue=r.replace(k,l==="en"?en:X[en][l==="hi"?1:0]);}}
+document.querySelectorAll(".lg").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>apply(b.dataset.l),0)));
+let l="en";try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch(e){}apply(l);
+})();
