@@ -241,3 +241,23 @@ function apply(l){const w=document.createTreeWalker(document.body,NodeFilter.SHO
 document.querySelectorAll(".lg").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>apply(b.dataset.l),0)));
 let l="en";try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch(e){}apply(l);
 })();
+
+
+(()=>{
+const X={
+"An implant is a post placed in the jaw to hold a new tooth. Crowns cap damaged teeth, bridges fill a gap using neighbouring teeth, and dentures are removable replacements.":["ઇમ્પ્લાન્ટ જડબામાં મૂકવામાં આવતો પોસ્ટ છે, જે નવો દાંત પકડી રાખે છે. ક્રાઉન નુકસાન પામેલા દાંતને ઢાંકે છે, બ્રિજ બાજુના દાંતનો આધાર લઈને ખાલી જગ્યા ભરે છે અને ડેન્ચર કાઢી શકાય તેવા વિકલ્પ છે.","इम्प्लांट जबड़े में लगाया जाने वाला पोस्ट है, जो नए दाँत को सहारा देता है। क्राउन क्षतिग्रस्त दाँत को ढकता है, ब्रिज पास के दाँतों के सहारे खाली जगह भरता है और डेन्चर निकाले जा सकने वाले विकल्प हैं।"],
+"A missing tooth":["ખૂટતો દાંત","गायब दाँत"],
+"A heavily broken or root-treated tooth":["ખૂબ તૂટેલો અથવા રૂટ કેનાલ કરેલો દાંત","बहुत टूटा हुआ या रूट कैनाल किया गया दाँत"],
+"Loose or uncomfortable dentures":["ઢીલા અથવા અસુવિધાજનક ડેન્ચર","ढीले या असुविधाजनक डेन्चर"],
+"Examination and imaging":["તપાસ અને ઇમેજિંગ","जाँच और इमेजिंग"],
+"A comparison of options, time and fees":["વિકલ્પો, સમય અને ફીની તુલના","विकल्पों, समय और शुल्क की तुलना"],
+"Implants need healing time before the final tooth is fitted":["અંતિમ દાંત લગાવતા પહેલાં ઇમ્પ્લાન્ટને સાજા થવા માટે સમય જોઈએ","अंतिम दाँत लगाने से पहले इम्प्लांट को ठीक होने का समय चाहिए"],
+"Clean around implants and bridges daily":["ઇમ્પ્લાન્ટ અને બ્રિજની આસપાસ દરરોજ સફાઈ કરો","इम्प्लांट और ब्रिज के आसपास रोज़ सफ़ाई करें"],
+"Remove and clean dentures at night":["રાત્રે ડેન્ચર કાઢીને સાફ કરો","रात में डेन्चर निकालकर साफ़ करें"],
+"Keep review visits":["ફોલો-અપ તપાસ માટે આવતાં રહો","फ़ॉलो-अप जाँच के लिए आते रहें"]
+};
+const rev={};for(const [en,v] of Object.entries(X)){rev[v[0]]=en;rev[v[1]]=en;}
+function apply(l){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,r=n.nodeValue,k=r.trim(),en=rev[k]||k;if(X[en])n.nodeValue=r.replace(k,l==="en"?en:X[en][l==="hi"?1:0]);}}
+document.querySelectorAll(".lg").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>apply(b.dataset.l),0)));
+let l="en";try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch(e){}apply(l);
+})();
