@@ -9,3 +9,7 @@ const f=$('form');if(f){const n=new URLSearchParams(location.search).get('need')
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('video');
 if(v&&!still)v.play().catch(()=>{})
 if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('wait','go');io.unobserve(e.target)}}));$$('section:not(.hero,.film) h2,.lead,.list a,.card,.split>*,.gal button').forEach((e,i)=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('wait');e.style.animationDelay=i%3*.08+'s';io.observe(e)}})}
+
+
+// Close the mobile navigation after choosing a destination.
+if(menu&&nav){nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}})}
